@@ -1,0 +1,10 @@
+# IES model, simulation results and downloads: too large for GitHub (APS files ~470 MB each)
+IESVE_50_ZONE_MODEL/
+*.zip
+*.aps
+*.mdl
+edited_script_by_Ankit-*/
+iesve_baseline_script/
+
+__pycache__/
+*.pyc
