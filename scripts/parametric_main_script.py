@@ -921,6 +921,27 @@ if __name__ == "__main__":
     # True for ON, False for off. Set to False for UK Compliance
     loads_on = False
 
+    ### Apache simulation settings: keep identical to the manual runs' dialog
+    # Set here so every run uses them, whatever the dialog was left at.
+    # 'Apply Diversity Factors for internal gains' has no API option: keep it
+    # ticked in the Apache Simulation dialog.
+    sim_options = {
+        'suncast': True,
+        'macroflo': False,
+        'radiance': False,
+        'HVAC': True,
+        'HVAC_filename': 'Basecase_HVAC_2.2.26.asp',
+        'aux_ventilation': True,
+        'nat_ventilation': True,
+        'start_day': 1, 'start_month': 1,
+        'end_day': 31, 'end_month': 12,
+        'simulation_timestep': iesve.time_step.ten_minutes,
+        'reporting_interval': iesve.reporting_interval.sixty_minutes,
+        'preconditioning_days': 10,
+    }
+    iesve.ApacheSim().set_options(sim_options)
+    print('Apache options in effect:', iesve.ApacheSim().get_options())
+
     ### Set the model to edit
     #   The Real model is index 0 in the project.models list
     model_index = 0
