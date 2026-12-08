@@ -818,8 +818,7 @@ def install_detailed_aps_extractor(project, inputs):
 
     def get_results_with_detailed_extract(project_arg, aps_name, results_list):
         output = _ORIGINAL_GET_RESULTS(project_arg, aps_name, results_list)
-        # Include the parameter so rows from different queue items can be told apart
-        idx = f"{param_name}_{utils_parametric.CURRENT_RUN_LABEL}"
+        idx = utils_parametric.CURRENT_RUN_LABEL
         try:
             extract_detailed_aps_results(project_arg, aps_name, output_csv, run_idx=idx)
         except Exception as exc:
@@ -921,27 +920,6 @@ if __name__ == "__main__":
     # True for ON, False for off. Set to False for UK Compliance
     loads_on = False
 
-    ### Apache simulation settings: keep identical to the manual runs' dialog
-    # Set here so every run uses them, whatever the dialog was left at.
-    # 'Apply Diversity Factors for internal gains' has no API option: keep it
-    # ticked in the Apache Simulation dialog.
-    sim_options = {
-        'suncast': True,
-        'macroflo': False,
-        'radiance': False,
-        'HVAC': True,
-        'HVAC_filename': 'Basecase_HVAC_2.2.26.asp',
-        'aux_ventilation': True,
-        'nat_ventilation': True,
-        'start_day': 1, 'start_month': 1,
-        'end_day': 31, 'end_month': 12,
-        'simulation_timestep': iesve.time_step.ten_minutes,
-        'reporting_interval': iesve.reporting_interval.sixty_minutes,
-        'preconditioning_days': 10,
-    }
-    iesve.ApacheSim().set_options(sim_options)
-    print('Apache options in effect:', iesve.ApacheSim().get_options())
-
     ### Set the model to edit
     #   The Real model is index 0 in the project.models list
     model_index = 0
@@ -972,11 +950,6 @@ if __name__ == "__main__":
             {'ext_wall_glazing': [30,50,90]},
             {'window_construction': ['EXTW1','EXTW11','EXTW111']}
         ]
-
-    # The max weather CSVs are appended per run; clear them so this queue's rows are
-    # not mixed with rows from earlier sessions
-    for old_csv in Path(project_folder, 'max weather').glob('*.csv'):
-        old_csv.unlink()
 
     total_runs = len(parametric_queue)
     print(f"\n=======================================================")
