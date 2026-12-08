@@ -818,7 +818,8 @@ def install_detailed_aps_extractor(project, inputs):
 
     def get_results_with_detailed_extract(project_arg, aps_name, results_list):
         output = _ORIGINAL_GET_RESULTS(project_arg, aps_name, results_list)
-        idx = utils_parametric.CURRENT_RUN_LABEL
+        # Include the parameter so rows from different queue items can be told apart
+        idx = f"{param_name}_{utils_parametric.CURRENT_RUN_LABEL}"
         try:
             extract_detailed_aps_results(project_arg, aps_name, output_csv, run_idx=idx)
         except Exception as exc:
@@ -950,6 +951,11 @@ if __name__ == "__main__":
             {'ext_wall_glazing': [30,50,90]},
             {'window_construction': ['EXTW1','EXTW11','EXTW111']}
         ]
+
+    # The max weather CSVs are appended per run; clear them so this queue's rows are
+    # not mixed with rows from earlier sessions
+    for old_csv in Path(project_folder, 'max weather').glob('*.csv'):
+        old_csv.unlink()
 
     total_runs = len(parametric_queue)
     print(f"\n=======================================================")
