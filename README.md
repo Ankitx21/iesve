@@ -10,6 +10,7 @@ available in normal Python.
 
 | Folder | What it holds |
 |---|---|
+| `v1/` | Version 1: IES's `parametric_sensitivity.py` with custom value lists and detailed-variable CSV output. `utils_*.py` are unchanged IES copies. |
 | `scripts/` | The working scripts. Keep all files together; VE runs them from this folder. |
 | `reference/ies_original_2026/` | IES's unmodified Genetic & parametric scripts, to diff our edits against. |
 | `results/<date>/` | Summary CSVs from script runs, kept so value changes are tracked over time. |
