@@ -142,16 +142,4 @@ From the module docstrings and API docs:
 
 ## 7. Where our edited script differs from the baseline
 
-| Area | IES baseline | Our script (`scripts/`) |
-|---|---|---|
-| Results name | `Para_run_<n>.aps` | `<project>.aps` (fixed name, deleted before each run) |
-| Wait for results | file exists + 2 s | file exists, then waits until it can be opened `rb+`, + 3 s |
-| SunCast files | deleted after each run | deleted after each run (snapshot restore exists in `utils_baseline.py` but is not used) |
-| Opaque constructions | rooms only | rooms **and plenums/voids** |
-| Window construction | every opening | external-wall openings only |
-| `rebuild_adjacencies` | always | only if `REBUILD_ADJACENCIES = True` (default off) |
-| Gain lookup | by name | by name **and** type; error if missing |
-| U-value loops | unbounded | max 2000 steps |
-| Reset | end of each list (sensitivity) | after **every** scenario and in `finally` |
-| Cooling setpoint | template only | template + generated `_CSP_<x>.asp` copy |
-| Extra outputs | none | per-room/per-variable detailed CSVs and max-weather-day CSVs |
+See [how_the_edited_script_works.md](how_the_edited_script_works.md).
